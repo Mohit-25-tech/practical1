@@ -19,10 +19,15 @@ def preprocess(input_file, output_file):
         if not fieldnames:
             raise ValueError("Input CSV has no header row.")
 
-        rows = [
-            {column: (value or "").strip() for column, value in row.items()}
-            for row in reader
-        ]
+        rows = []
+        for row_number, row in enumerate(reader, start=2):
+            if None in row:
+                raise ValueError(
+                    f"CSV record {row_number} has more fields than the header."
+                )
+            rows.append(
+                {column: (value or "").strip() for column, value in row.items()}
+            )
 
     unique_rows = []
     seen = set()
