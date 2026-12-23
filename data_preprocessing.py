@@ -18,6 +18,8 @@ def preprocess(input_file, output_file):
         fieldnames = reader.fieldnames
         if not fieldnames:
             raise ValueError("Input CSV has no header row.")
+        if len(set(fieldnames)) != len(fieldnames):
+            raise ValueError("Input CSV contains duplicate column names.")
 
         rows = []
         for row_number, row in enumerate(reader, start=2):
